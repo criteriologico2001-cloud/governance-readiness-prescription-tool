@@ -1,0 +1,60 @@
+Governance Readiness Prescription Tool — Streamlit MVP v3
+Validation report
+
+Main updates in v3
+------------------
+1. Added a bilingual interface option: Portuguese and English.
+2. Added a third weighting mode: Hybrid weights.
+3. Updated the organization maturity-based weighting mode to use triangular fuzzy numbers (TFNs):
+   M_g -> M~_g -> D~_g -> D^c_g -> w_g^org.
+4. Added alpha-based convex combination:
+   w_g^hybrid = alpha * w_g^expert + (1-alpha) * w_g^org.
+5. Updated README.md and methodological_note.md with bilingual instructions and methodological explanation.
+
+Validation performed
+--------------------
+- Python syntax check for app.py, src/fuzzy_topsis.py and src/data_loader.py.
+- Loaded all ten indicator files I1.xlsx to I10.xlsx.
+- Ran Fuzzy TOPSIS for all indicators under three weighting scenarios:
+  a) expert-based equal weights;
+  b) organization maturity-based weights using a sample maturity profile;
+  c) hybrid weights with alpha = 0.5.
+- Checked that all rankings have the same number of rows as the input practices.
+- Checked that all closeness coefficients are numeric and within [0,1].
+- Checked that all weight vectors sum to 1.
+
+Input coverage
+--------------
+I1 to I10 were validated successfully.
+Total validated practices: 748 in each weighting scenario.
+
+Sample organization maturity profile used for validation
+--------------------------------------------------------
+G1 = 1
+G2 = 4
+G3 = 2
+G4 = 3
+G5 = 5
+G6 = 2
+
+Sample organization-based weights obtained
+------------------------------------------
+G1 = 0.245614
+G2 = 0.105263
+G3 = 0.210526
+G4 = 0.157895
+G5 = 0.070175
+G6 = 0.210526
+
+Sample hybrid weights with alpha = 0.5 and equal expert weights
+---------------------------------------------------------------
+G1 = 0.206140
+G2 = 0.135965
+G3 = 0.188596
+G4 = 0.162281
+G5 = 0.118421
+G6 = 0.188596
+
+Status
+------
+The package is ready for local testing in Streamlit.
